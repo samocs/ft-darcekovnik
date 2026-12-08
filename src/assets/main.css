@@ -1,0 +1,22 @@
+:root {
+  --bg: #e6e9ef;
+  --surface: #dce0e8;
+  --ink: #4c4f69;
+  --muted: #5c5f77;
+  --brand: #e64553;
+  --accent: #dc8a78;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+.container { width: min(1000px, 100% - 2rem); margin: 0 auto; }
+.page { padding: 1.5rem 0 3rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
