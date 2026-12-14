@@ -2,13 +2,14 @@
 import PersonCard from '../components/PersonCard.vue'
 import { useDarcekovnikStore } from '../stores/darcekovnik'
 import { daysUntilBirthday } from '../utils/format'
+import SearchBar from '../components/SearchBar.vue';
 
 const store = useDarcekovnikStore()
 </script>
 
 <template>
+
   <h1>Ľudia</h1>
-  <!-- TODO: vyhľadávanie a tlačidlo na pridanie osoby -->
   <div class="grid">
     <PersonCard
       v-for="p in store.upcomingPeople"

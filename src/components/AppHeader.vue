@@ -1,46 +1,44 @@
 <template>
-  <header class="header">
-    <div class="container header__inner">
-      <RouterLink to="/" class="brand">Darčekovník</RouterLink>
-      <nav>
-        <RouterLink to="/">Domov</RouterLink>
-        <RouterLink to="/ludia">Ľudia</RouterLink>
-      </nav>
-    </div>
+  <header class="container header">
+    <RouterLink to="/" class="brand">Darčekovník</RouterLink>
+    <nav>
+      <RouterLink to="/">Domov</RouterLink>
+      <RouterLink to="/ludia">Ľudia</RouterLink>
+    </nav>
   </header>
 </template>
 
 <style scoped>
 .header {
-  background: var(--brand);
-  color: #fff;
-}
-
-.header__inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.8rem 0;
+  padding: 1rem 0;
 }
 
 .brand {
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.3rem;
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
 nav {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
 }
 
 nav a {
-  color: #cfe8e0;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
   text-decoration: none;
 }
 
-nav a.router-link-active {
-  color: #fff;
+nav a.router-link-exact-active {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 </style>

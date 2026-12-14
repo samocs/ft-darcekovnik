@@ -1,4 +1,3 @@
-// kolko dni zostava do najblizsich narodenin
 export function daysUntilBirthday(iso) {
   const [, month, day] = iso.split('-').map(Number)
   const now = new Date()
