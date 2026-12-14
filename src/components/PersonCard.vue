@@ -1,46 +1,54 @@
 <script setup>
-import { daysLabel, formatBirthday } from '../utils/format'
+import { formatBirthday } from '../utils/format'
+import DaysTag from './DaysTag.vue'
 
 defineProps({
-  person: Object,
-  daysLeft: Number,
+  person: { type: Object, required: true },
+  daysLeft: { type: Number, required: true },
+  removable: { type: Boolean, default: false },
 })
+
+defineEmits(['remove'])
 </script>
 
 <template>
-  <div class="card">
-    <p class="tag">{{ daysLabel(daysLeft) }}</p>
+  <article class="card">
+    <div class="top">
+      <DaysTag :days="daysLeft" />
+    </div>
     <h3>{{ person.name }}</h3>
     <p class="muted">{{ person.relation }}, {{ formatBirthday(person.birthday) }}</p>
     <p class="muted">Rozpočet: {{ person.budget }} €</p>
-  </div>
+  </article>
 </template>
 
 <style scoped>
-.card{
+.card {
+  padding: 1.25rem;
+  border-radius: var(--radius);
   background: var(--surface);
-  border-radius: 10px;
-  padding: 1rem;
-  border-bottom: 5px solid var(--brand);
-  transition: box-shadow .3s ease;
 }
-.card:hover{
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.2rem;
 }
-.card h3{
-  margin: .4rem 0;
+
+.top .btn {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
 }
-.tag{
-  margin: 0;
-  font-size: .85rem;
-  font-weight: 700;
-  color: var(--accent);
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.6rem;
 }
-.muted{
-  margin: .2rem 0;
+
+.muted {
+  margin: 0.2rem 0;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 0.95rem;
 }
 </style>
-
-

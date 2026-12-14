@@ -18,3 +18,7 @@ export function formatBirthday(iso) {
   const [, month, day] = iso.split('-').map(Number)
   return `${day}.${month}.`
 }
+
+export function plain(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}

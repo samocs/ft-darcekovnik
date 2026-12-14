@@ -12,7 +12,7 @@ const soonest = computed(() => store.upcomingPeople.slice(0, 3))
 
 <template>
   <h1>Nezabudni na žiadne narodeniny</h1>
-  <p v-if="next">
+  <p v-if="next" class="lead">
     Najbližšie oslavuje <strong>{{ next.name }}</strong>
     ({{ daysLabel(daysUntilBirthday(next.birthday)).toLowerCase() }}).
   </p>
@@ -21,7 +21,5 @@ const soonest = computed(() => store.upcomingPeople.slice(0, 3))
   <div class="grid">
     <PersonCard v-for="p in soonest" :key="p.id" :person="p" :days-left="daysUntilBirthday(p.birthday)" />
   </div>
-  <p>
-    <RouterLink to="/ludia">Všetci ľudia</RouterLink>
-  </p>
+  <RouterLink to="/ludia" class="btn">Všetci ľudia</RouterLink>
 </template>
