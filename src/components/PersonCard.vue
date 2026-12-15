@@ -25,13 +25,25 @@ const emit = defineEmits(['remove'])
       </button>
     </div>
 
-    <h3 class="card-title">{{ person.name }}</h3>
+        <h3 class="card-title">
+      <RouterLink :to="`/ludia/${person.id}`" class="card-link">
+        {{ person.name }}
+      </RouterLink>
+    </h3>
     <p class="muted">{{ person.relation }}, {{ formatBirthday(person.birthday) }}</p>
     <p class="muted">Rozpočet: {{ person.budget }} €</p>
   </article>
 </template>
 
 <style scoped>
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: var(--accent);
+}
 .card {
   padding: 1.25rem;
   border-radius: var(--radius);
