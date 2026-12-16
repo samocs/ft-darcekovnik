@@ -1,9 +1,10 @@
 <template>
   <header class="container header">
     <RouterLink to="/" class="brand">Darčekovník</RouterLink>
-    <nav>
-      <RouterLink to="/">Domov</RouterLink>
-      <RouterLink to="/ludia">Ľudia</RouterLink>
+    <nav class="nav">
+      <RouterLink to="/" class="nav-link">Domov</RouterLink>
+      <RouterLink to="/ludia" class="nav-link">Ľudia</RouterLink>
+      <RouterLink to="/darceky" class="nav-link">Darčeky</RouterLink>
     </nav>
   </header>
 </template>
@@ -13,6 +14,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
   padding: 1rem 0;
 }
 
@@ -24,12 +27,12 @@
   text-decoration: none;
 }
 
-nav {
+.nav {
   display: flex;
   gap: 0.25rem;
 }
 
-nav a {
+.nav-link {
   padding: 0.55rem 1.1rem;
   border-radius: 999px;
   color: var(--ink);
@@ -37,7 +40,7 @@ nav a {
   text-decoration: none;
 }
 
-nav a.router-link-exact-active {
+.nav-link.router-link-exact-active {
   background: var(--accent);
   color: var(--on-accent);
 }
