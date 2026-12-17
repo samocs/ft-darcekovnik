@@ -1,4 +1,5 @@
 <script setup>
+import AppFooter from './components/AppFooter.vue'
 import AppHeader from './components/AppHeader.vue'
 </script>
 
@@ -7,4 +8,5 @@ import AppHeader from './components/AppHeader.vue'
   <main class="container page">
     <RouterView />
   </main>
+  <AppFooter />
 </template>
